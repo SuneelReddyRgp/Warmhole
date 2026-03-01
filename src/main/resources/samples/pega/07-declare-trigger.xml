@@ -1,0 +1,3 @@
+<DeclareTrigger class="Rule-Declare-Trigger" name="LoanCaseAuditTrigger" event="UPDATE" when=".Status == \"Approved\"">
+  <action method="Call-Activity" target="AuditApprovedLoanActivity"/>
+</DeclareTrigger>

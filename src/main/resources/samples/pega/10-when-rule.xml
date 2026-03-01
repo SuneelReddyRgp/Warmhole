@@ -1,0 +1,3 @@
+<When class="Rule-Obj-When" name="IsHighValueLoan">
+  <condition expression=".Amount > 50000"/>
+</When>

@@ -1,0 +1,5 @@
+<DecisionTable class="Rule-Declare-DecisionTable" name="LoanEligibilityDecision">
+  <row when=".CreditScore >= 750" result="AUTO_APPROVE"/>
+  <row when=".CreditScore >= 650" result="MANUAL_REVIEW"/>
+  <row when=".CreditScore < 650" result="REJECT"/>
+</DecisionTable>

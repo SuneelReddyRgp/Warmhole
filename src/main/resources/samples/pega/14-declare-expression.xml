@@ -1,0 +1,4 @@
+<DeclareExpression class="Rule-Declare-Expressions" name="LoanRiskExpression">
+  <target property=".RiskBand"/>
+  <expression source="if(.CreditScore &gt;= 750, \"LOW\", if(.CreditScore &gt;= 650, \"MEDIUM\", \"HIGH\"))"/>
+</DeclareExpression>

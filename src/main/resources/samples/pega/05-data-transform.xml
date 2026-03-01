@@ -1,0 +1,5 @@
+<DataTransform class="Rule-Obj-DataTransform" name="LoanCaseDefaults">
+  <action type="set" target=".Status" source="\"NEW\""/>
+  <action type="set" target=".Priority" source="\"MEDIUM\""/>
+  <action type="set" target=".RequestedDate" source="@CurrentDateTime()"/>
+</DataTransform>

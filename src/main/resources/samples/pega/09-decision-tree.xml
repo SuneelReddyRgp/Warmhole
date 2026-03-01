@@ -1,0 +1,5 @@
+<DecisionTree class="Rule-Declare-DecisionTree" name="LoanRoutingTree">
+  <branch if=".Amount > 100000" result="SENIOR_UNDERWRITER"/>
+  <branch if=".Amount > 50000" result="UNDERWRITER"/>
+  <branch if="true" result="AUTO_PATH"/>
+</DecisionTree>

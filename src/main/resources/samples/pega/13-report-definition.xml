@@ -1,0 +1,6 @@
+<ReportDefinition class="Rule-Obj-Report-Definition" name="OpenLoanCases">
+  <column name="CaseID"/>
+  <column name="ApplicantName"/>
+  <column name="Status"/>
+  <filter expression=".Status != \"Resolved\""/>
+</ReportDefinition>

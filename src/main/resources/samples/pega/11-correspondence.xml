@@ -1,0 +1,3 @@
+<Correspondence class="Rule-Obj-Corr" name="LoanApprovalEmail">
+  <template subject="Loan Approved">Your loan is approved.</template>
+</Correspondence>

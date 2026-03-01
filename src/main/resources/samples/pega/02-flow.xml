@@ -1,0 +1,11 @@
+<Flow class="Rule-Obj-Flow" name="LoanApprovalFlow">
+  <shape id="start1" name="Start" type="Start"/>
+  <shape id="assign1" name="Review Application" type="Assignment"/>
+  <shape id="decision1" name="Amount Decision" type="Decision"/>
+  <shape id="service1" name="Call Bureau" type="Service"/>
+  <shape id="end1" name="Resolved" type="End"/>
+  <connector id="c1" from="start1" to="assign1"/>
+  <connector id="c2" from="assign1" to="decision1"/>
+  <connector id="c3" from="decision1" to="service1" when=".Amount > 50000"/>
+  <connector id="c4" from="service1" to="end1"/>
+</Flow>

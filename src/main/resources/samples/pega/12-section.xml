@@ -1,0 +1,5 @@
+<Section class="Rule-HTML-Section" name="LoanSummarySection">
+  <field name="ApplicantName"/>
+  <field name="LoanAmount"/>
+  <field name="Status"/>
+</Section>

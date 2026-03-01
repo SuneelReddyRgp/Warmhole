@@ -1,0 +1,4 @@
+<ServiceREST class="Rule-Service-REST" name="LoanService" path="/loan" method="POST">
+  <requestMap source=".LoanRequest"/>
+  <responseMap target=".LoanResponse"/>
+</ServiceREST>

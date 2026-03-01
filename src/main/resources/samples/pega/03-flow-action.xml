@@ -1,0 +1,4 @@
+<FlowAction class="Rule-Obj-FlowAction" name="ApproveLoanAction" pyLabel="Approve Loan">
+  <postAction name="SetStatus" value="Approved"/>
+  <localAction name="SendEmail"/>
+</FlowAction>

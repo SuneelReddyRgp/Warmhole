@@ -1,0 +1,5 @@
+<Activity class="Rule-Obj-Activity" name="UpdateLoanCaseActivity">
+  <step number="1" method="Property-Set" target=".Status" value="PendingReview"/>
+  <step number="2" method="Call-Activity" target="ValidateApplicantActivity"/>
+  <step number="3" method="Obj-Save"/>
+</Activity>

@@ -1,0 +1,5 @@
+<CaseType class="Work-Cover-" name="LoanCaseType" pyLabel="Loan Case">
+  <stage name="Intake"/>
+  <stage name="RiskReview"/>
+  <stage name="Resolution"/>
+</CaseType>
