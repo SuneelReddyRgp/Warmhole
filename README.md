@@ -72,3 +72,7 @@ curl -X POST http://localhost:8080/api/migrations/activiti/application \
 
 ## Sample Pega XML pack
 See `src/main/resources/samples/pega/README.md` for all included sample rules.
+
+## Architecture docs
+- ADR: `docs/adr/0001-activiti-first-deterministic-transformer-architecture.md`
+- C4 diagram: `docs/architecture/c4-container.puml`

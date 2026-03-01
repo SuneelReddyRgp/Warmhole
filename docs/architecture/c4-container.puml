@@ -1,0 +1,30 @@
+@startuml C4_Container
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+LAYOUT_LEFT_RIGHT()
+
+Person(migration_user, "Migration Engineer", "Runs Pega-to-Activiti migration")
+System_Ext(pega, "Pega Application", "Source of rule XML files")
+System_Ext(activiti, "Activiti Engine", "Executes generated BPMN workflows")
+
+System_Boundary(warmhole, "Warmhole Migration Service") {
+  Container(api, "Migration API", "Spring Boot REST", "Accepts Pega XML and returns migration artifacts")
+  Container(parser, "Pega Rule Parser", "Jackson XML", "Parses XML and detects rule type")
+  Container(orchestrator, "Rule Migration Service", "Service Layer", "Routes parsed rules to transformer strategies")
+  Container(transformers, "Rule Transformers", "Java Strategy Components", "Generate BPMN/DMN/Java artifacts per rule type")
+  Container(aggregator, "Activiti Application Migration Service", "Service Layer", "Bulk migration, artifact de-duplication, warning aggregation")
+}
+
+Rel(migration_user, api, "POSTs rule XML payloads", "HTTP/JSON")
+Rel(pega, api, "Provides CaseType/Flow/Activity/etc XML", "HTTP/JSON")
+Rel(api, parser, "parse(xml)")
+Rel(parser, orchestrator, "ParsedRule + RuleType")
+Rel(orchestrator, transformers, "transform(rule, targetEngine=activiti)")
+Rel(api, aggregator, "bulk application migration")
+Rel(aggregator, orchestrator, "invoke per-rule migration")
+Rel(transformers, api, "artifacts + warnings")
+Rel(aggregator, api, "combined artifacts + warnings")
+Rel(api, activiti, "Produces deployable Activiti BPMN", "BPMN 2.0 + activiti extensions")
+
+SHOW_LEGEND()
+@enduml
